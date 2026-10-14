@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discrete Probability Distributions - AIML Lab Workspace</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- MathJax for Mathematical Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <!-- Google Fonts & Custom CSS -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .active-tab {
+            background-color: #4f46e5 !important;
+            color: #ffffff !important;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="h-full text-slate-800 antialiased flex flex-col min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/20 to-slate-100">
+
+    <!-- Navigation Header -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Branding -->
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-indigo-600 rounded-lg shadow-md">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight block leading-tight">Discrete Probability Distributions</span>
+                        <span class="text-xs text-indigo-300 font-medium">AIML Laboratory Workspace</span>
+                    </div>
+                </div>
+                
+                <!-- Navigation Tabs -->
+                <nav class="flex space-x-1 sm:space-x-2">
+                    <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">Home</button>
+                    <button onclick="switchTab('binomial')" id="nav-binomial" class="nav-btn px-3 py-2 rounded-md text-sm font-medium active-tab transition-colors">Binomial</button>
+                    <button onclick="switchTab('poisson')" id="nav-poisson" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors flex items-center gap-1">
+                        Poisson <span class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">Soon</span>
+                    </button>
+                    <button onclick="switchTab('geometric')" id="nav-geometric" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors flex items-center gap-1">
+                        Geometric <span class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">Soon</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- 1. HOME TAB -->
+        <section id="tab-home" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-8 shadow-sm">
+                <div class="max-w-3xl">
+                    <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-4xl mb-4">
+                        Discrete Probability Distributions in Machine Learning
+                    </h1>
+                    <p class="text-base text-slate-600 leading-relaxed mb-6">
+                        Welcome to the AIML Probability & Statistics Laboratory. Understanding discrete probability distributions provides the theoretical foundation for probabilistic classifiers (e.g., Naive Bayes), loss functions, performance evaluations, error estimations, and stochastic modeling in artificial intelligence.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+                        <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
+                            <div class="font-bold text-indigo-900 mb-1">1. Binomial Distribution</div>
+                            <p class="text-xs text-indigo-700">Models the number of successes in $n$ independent trials with probability $p$.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 opacity-75">
+                            <div class="font-bold text-slate-800 mb-1">2. Poisson Distribution</div>
+                            <p class="text-xs text-slate-600">Models the rate of independent events occurring in a fixed interval of space or time.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 opacity-75">
+                            <div class="font-bold text-slate-800 mb-1">3. Geometric Distribution</div>
+                            <p class="text-xs text-slate-600">Models the number of trial attempts required before achieving the first success.</p>
+                        </div>
+                    </div>
+                    <button onclick="switchTab('binomial')" class="inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm">
+                        Open Binomial Module
+                        <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BINOMIAL MODULE TAB -->
+        <section id="tab-binomial" class="tab-content space-y-8">
+            
+            <!-- Module Title Banner -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-card p-6 rounded-2xl shadow-sm">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-semibold mb-2">
+                        <span>Module 01</span>
+                        <span>•</span>
+                        <span>Discrete Probability</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-slate-900">Binomial Distribution</h1>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Explore PMF, CDF, theoretical statistics, dynamic graph charts, and PMF calculation tables for $X \sim \text{Binomial}(n, p)$.
+                    </p>
+                </div>
+                <!-- Formula Badge -->
+                <div class="bg-slate-900 text-white p-4 rounded-xl font-mono text-sm shadow-inner shrink-0">
+                    <span class="text-indigo-400">P(X = k)</span> = <span class="text-amber-300">C(n, k)</span> · <span class="text-emerald-400">p</span><sup>k</sup> · (1 - <span class="text-emerald-400">p</span>)<sup>n-k</sup>
+                </div>
+            </div>
+
+            <!-- Validation Error Alert Banner -->
+            <div id="error-banner" class="hidden bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-xl shadow-sm transition-all">
+                <div class="flex items-center">
+                    <svg class="h-5 w-5 text-rose-500 mr-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                    <div>
+                        <h3 class="text-sm font-semibold text-rose-800">Invalid Input Configuration</h3>
+                        <p id="error-message" class="text-xs text-rose-700 font-medium mt-0.5"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inputs & Selected Parameter Summary -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Input Controls Card -->
+                <div class="glass-card p-6 rounded-2xl shadow-sm space-y-5 lg:col-span-1">
+                    <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        Parameter Controls
+                    </h2>
+
+                    <!-- Trial Input (n) -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label for="input-n" class="text-sm font-semibold text-slate-700">
+                                Number of Trials ($n$)
+                            </label>
+                            <span class="text-xs text-slate-400 font-mono">Integer $n \ge 1$</span>
+                        </div>
+                        <input type="number" id="input-n" value="20" min="1" step="1"
+                               class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-mono text-slate-800 transition">
+                        <p class="text-[11px] text-slate-500 mt-1">Total repeated Bernoulli trials.</p>
+                    </div>
+
+                    <!-- Success Probability Input (p) -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label for="input-p" class="text-sm font-semibold text-slate-700">
+                                Success Probability ($p$)
+                            </label>
+                            <span class="text-xs text-slate-400 font-mono">$0 \le p \le 1$</span>
+                        </div>
+                        <input type="number" id="input-p" value="0.35" min="0" max="1" step="0.01"
+                               class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-mono text-slate-800 transition">
+                        <input type="range" id="range-p" value="0.35" min="0" max="1" step="0.01" class="w-full mt-2 accent-indigo-600">
+                        <p class="text-[11px] text-slate-500 mt-1">Probability of success on each trial.</p>
+                    </div>
+
+                    <!-- Target Successes Input (k) -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <div class="flex justify-between items-center mb-1">
+                            <label for="input-k" class="text-sm font-semibold text-slate-700">
+                                Success Threshold ($k$)
+                            </label>
+                            <span class="text-xs text-slate-400 font-mono">$0 \le k \le n$</span>
+                        </div>
+                        <input type="number" id="input-k" value="7" min="0" step="1"
+                               class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-mono text-slate-800 transition">
+                        <p class="text-[11px] text-slate-500 mt-1">Target success value for PMF/CDF evaluation.</p>
+                    </div>
+                </div>
+
+                <!-- Parameter Summary Banner & Live Status -->
+                <div class="glass-card p-6 rounded-2xl shadow-sm lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Active Selected Values Summary
+                        </h2>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
+                            <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 text-center">
+                                <span class="text-xs uppercase tracking-wider text-indigo-600 font-semibold block">Trials (n)</span>
+                                <span id="disp-n" class="text-2xl font-bold text-indigo-950 font-mono">20</span>
+                            </div>
+                            <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 text-center">
+                                <span class="text-xs uppercase tracking-wider text-indigo-600 font-semibold block">Success (p)</span>
+                                <span id="disp-p" class="text-2xl font-bold text-indigo-950 font-mono">0.35</span>
+                            </div>
+                            <div class="bg-slate-100/70 border border-slate-200 rounded-xl p-3.5 text-center">
+                                <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold block">Failure (q = 1-p)</span>
+                                <span id="disp-q" class="text-2xl font-bold text-slate-800 font-mono">0.65</span>
+                            </div>
+                            <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3.5 text-center">
+                                <span class="text-xs uppercase tracking-wider text-emerald-700 font-semibold block">Threshold (k)</span>
+                                <span id="disp-k" class="text-2xl font-bold text-emerald-950 font-mono">7</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Parameter Context Narrative -->
+                    <div class="mt-4 p-4 rounded-xl bg-slate-900 text-slate-300 text-xs leading-relaxed font-mono">
+                        <span class="text-amber-400 font-bold">Experiment Context:</span> Running <span id="text-n" class="text-white font-bold">20</span> independent trials with <span id="text-p" class="text-white font-bold">35.0%</span> success chance. Expected theoretical mean number of successes $\mu = $ <span id="text-mean" class="text-emerald-400 font-bold">7.00</span>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistical Calculations Cards (Prompt 3) -->
+            <div>
+                <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    Theoretical Statistics
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Mean Card -->
+                    <div class="glass-card p-5 rounded-2xl shadow-sm border-t-4 border-t-indigo-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Mean ($\mu$)</span>
+                                <span class="text-[10px] font-mono bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded">np</span>
+                            </div>
+                            <div id="stat-mean" class="text-3xl font-extrabold text-slate-900 font-mono mt-2">7.0000</div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-2">Expected number of successes ($20 \times 0.35 = 7$).</p>
+                    </div>
+
+                    <!-- Variance Card -->
+                    <div class="glass-card p-5 rounded-2xl shadow-sm border-t-4 border-t-blue-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Variance ($\sigma^2$)</span>
+                                <span class="text-[10px] font-mono bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded">np(1-p)</span>
+                            </div>
+                            <div id="stat-var" class="text-3xl font-extrabold text-slate-900 font-mono mt-2">4.5500</div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-2">Measure of theoretical dispersion ($7 \times 0.65 = 4.55$).</p>
+                    </div>
+
+                    <!-- Standard Deviation Card -->
+                    <div class="glass-card p-5 rounded-2xl shadow-sm border-t-4 border-t-teal-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Std Deviation</span>
+                                <span class="text-[10px] font-mono bg-teal-50 text-teal-700 px-1.5 py-0.5 rounded">$\sqrt{\text{Var}}$</span>
+                            </div>
+                            <div id="stat-sd" class="text-3xl font-extrabold text-slate-900 font-mono mt-2">2.1331</div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-2">Spread in original units ($\sqrt{4.55}$).</p>
+                    </div>
+
+                    <!-- Second Moment Card -->
+                    <div class="glass-card p-5 rounded-2xl shadow-sm border-t-4 border-t-purple-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Second Moment</span>
+                                <span class="text-[10px] font-mono bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded">$E[X^2]$</span>
+                            </div>
+                            <div id="stat-m2" class="text-3xl font-extrabold text-slate-900 font-mono mt-2">53.5500</div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-2">Raw 2nd moment ($\text{Var} + \text{Mean}^2 = 4.55 + 49$).</p>
+                    </div>
+
+                    <!-- Skewness Card -->
+                    <div class="glass-card p-5 rounded-2xl shadow-sm border-t-4 border-t-amber-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Skewness</span>
+                                <span class="text-[10px] font-mono bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded">$\gamma_1$</span>
+                            </div>
+                            <div id="stat-skew" class="text-3xl font-extrabold text-slate-900 font-mono mt-2">0.1406</div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-2">Symmetry degree ($(1-2p)/\sigma$).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PMF & CDF Calculators Section (Prompts 4 & 5) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- PMF Calculator Card -->
+                <div class="glass-card p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-indigo-600"></span>
+                            PMF Calculator $P(X = k)$
+                        </h2>
+                        <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Exact Successes</span>
+                    </div>
+
+                    <div class="p-4 bg-indigo-50/50 rounded-xl border border-indigo-100 space-y-2">
+                        <div class="text-xs text-indigo-900 font-mono font-semibold">Mathematical Expression:</div>
+                        <div class="text-sm font-mono text-indigo-950 bg-white p-3 rounded-lg border border-indigo-100 overflow-x-auto">
+                            $$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$$
+                        </div>
+                        <div id="pmf-expansion" class="text-xs font-mono text-slate-600 pt-1">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-slate-900 text-white p-4 rounded-xl">
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase tracking-wider block font-semibold">Calculated $P(X = k)$</span>
+                            <span id="pmf-result" class="text-2xl font-bold font-mono text-emerald-400">0.1821</span>
+                        </div>
+                        <span id="pmf-percent" class="text-lg font-mono text-indigo-300 font-semibold">(18.21%)</span>
+                    </div>
+
+                    <p id="pmf-explanation" class="text-xs text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-200">
+                        <!-- Populated dynamically -->
+                    </p>
+                </div>
+
+                <!-- CDF Calculator Card -->
+                <div class="glass-card p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-600"></span>
+                            CDF Calculator $P(X \le k)$ & Complement
+                        </h2>
+                        <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Cumulative</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 bg-emerald-50/60 rounded-xl border border-emerald-100">
+                            <span class="text-xs text-emerald-800 font-bold uppercase tracking-wider block">Cumulative $P(X \le k)$</span>
+                            <span id="cdf-result" class="text-2xl font-bold font-mono text-emerald-950 mt-1 block">0.6010</span>
+                            <span id="cdf-percent" class="text-xs font-mono text-emerald-700">(60.10%)</span>
+                        </div>
+                        <div class="p-4 bg-amber-50/60 rounded-xl border border-amber-100">
+                            <span class="text-xs text-amber-800 font-bold uppercase tracking-wider block">Upper Tail $P(X > k)$</span>
+                            <span id="cdf-comp-result" class="text-2xl font-bold font-mono text-amber-950 mt-1 block">0.3990</span>
+                            <span id="cdf-comp-percent" class="text-xs font-mono text-amber-700">(39.90%)</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 space-y-2">
+                        <p class="font-bold text-slate-900">
+                            "P(X &le; <span class="k-val">7</span>) means the probability of getting <span class="k-val">7</span> or fewer successes."
+                        </p>
+                        <p class="text-slate-500">
+                            Complement rule: $P(X > k) = 1 - P(X \le k) = 1 - \text{CDF}(k)$.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BINOMIAL PMF GRAPH (Prompt 6) -->
+            <div class="glass-card p-6 rounded-2xl shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+                            Binomial PMF Distribution Graph
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Plotting $P(X=x)$ for successes $x \in [0, n]$ with vertical reference line at mean $\mu = np$.
+                        </p>
+                    </div>
+
+                    <!-- Highlight Mode Toggles -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-medium text-slate-600">
+                        <span class="px-2 text-[11px] text-slate-400 font-semibold uppercase">Highlight Mode:</span>
+                        <button onclick="setHighlightMode('all')" id="btn-hl-all" class="hl-btn px-2.5 py-1 rounded-lg bg-white shadow-sm text-slate-900 font-semibold">All Uniform</button>
+                        <button onclick="setHighlightMode('pmf')" id="btn-hl-pmf" class="hl-btn px-2.5 py-1 rounded-lg hover:text-slate-900">Exact X = k</button>
+                        <button onclick="setHighlightMode('cdf')" id="btn-hl-cdf" class="hl-btn px-2.5 py-1 rounded-lg hover:text-slate-900">Cumulative X ≤ k</button>
+                        <button onclick="setHighlightMode('tail')" id="btn-hl-tail" class="hl-btn px-2.5 py-1 rounded-lg hover:text-slate-900">Tail X > k</button>
+                    </div>
+                </div>
+
+                <!-- Chart Canvas Container -->
+                <div class="relative w-full h-[380px] bg-slate-900/5 p-4 rounded-xl border border-slate-200">
+                    <canvas id="binomialChart"></canvas>
+                </div>
+
+                <!-- Legend & Graph Explanations -->
+                <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 pt-2 border-t border-slate-100">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3 h-3 bg-indigo-600 rounded"></span>
+                            <span>Selected Probability Bars</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3 h-0.5 bg-rose-500 border border-dashed border-rose-500"></span>
+                            <span class="font-semibold text-rose-700">Dashed Line: Mean ($\mu = n \cdot p$)</span>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 font-mono">Hover over chart bars for exact $X$ and $P(X)$ tooltips</span>
+                </div>
+            </div>
+
+            <!-- Probability Breakdown Table -->
+            <div class="glass-card p-6 rounded-2xl shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        Complete Probability Breakdown Table
+                    </h2>
+                    <span class="text-xs text-slate-500 font-mono">Values for $X = 0, 1, \dots, n$</span>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-80 overflow-y-auto">
+                    <table class="w-full text-left text-xs font-mono">
+                        <thead class="bg-slate-900 text-slate-200 sticky top-0 z-10">
+                            <tr>
+                                <th class="px-4 py-3 font-semibold">Successes ($x$)</th>
+                                <th class="px-4 py-3 font-semibold">PMF $P(X = x)$</th>
+                                <th class="px-4 py-3 font-semibold">PMF %</th>
+                                <th class="px-4 py-3 font-semibold">CDF $P(X \le x)$</th>
+                                <th class="px-4 py-3 font-semibold">Tail $P(X > x)$</th>
+                            </tr>
+                        </thead>
+                        <tbody id="probability-table-body" class="divide-y divide-slate-200 bg-white">
+                            <!-- Table rows injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 3. POISSON PLACEHOLDER TAB -->
+        <section id="tab-poisson" class="tab-content hidden">
+            <div class="glass-card rounded-2xl p-8 shadow-sm text-center max-w-xl mx-auto space-y-4 my-12">
+                <div class="inline-flex p-3 bg-indigo-50 text-indigo-600 rounded-full">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Poisson Distribution Module</h2>
+                <p class="text-sm text-slate-600">
+                    This module is coming soon. It will feature rate parameter ($\lambda$) inputs, PMF calculations $P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}$, Poisson process simulations, and event occurrence graphing.
+                </p>
+                <button onclick="switchTab('binomial')" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-semibold">Return to Binomial Module</button>
+            </div>
+        </section>
+
+        <!-- 4. GEOMETRIC PLACEHOLDER TAB -->
+        <section id="tab-geometric" class="tab-content hidden">
+            <div class="glass-card rounded-2xl p-8 shadow-sm text-center max-w-xl mx-auto space-y-4 my-12">
+                <div class="inline-flex p-3 bg-indigo-50 text-indigo-600 rounded-full">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Geometric Distribution Module</h2>
+                <p class="text-sm text-slate-600">
+                    This module is coming soon. It will model the number of trial attempts required to encounter the first success with probability $p$, including memoryless property analysis.
+                </p>
+                <button onclick="switchTab('binomial')" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-semibold">Return to Binomial Module</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Global Application State
+        let currentHighlightMode = 'all'; // 'all', 'pmf', 'cdf', 'tail'
+        let chartInstance = null;
+
+        // Custom Plugin for Chart.js to draw Vertical Dashed Reference Line at Mean
+        const meanLinePlugin = {
+            id: 'meanLinePlugin',
+            afterDraw: (chart) => {
+                if (!chart.config.options.plugins.meanLineValue) return;
+
+                const meanVal = chart.config.options.plugins.meanLineValue;
+                const xAxis = chart.scales.x;
+                const yAxis = chart.scales.y;
+
+                if (!xAxis || !yAxis) return;
+
+                // Calculate exact X pixel position for float mean value
+                const labels = chart.data.labels;
+                if (labels.length < 2) return;
+
+                const minX = 0;
+                const maxX = labels.length - 1;
+                if (meanVal < minX || meanVal > maxX) return;
+
+                const xPixelMin = xAxis.getPixelForValue(0);
+                const xPixelMax = xAxis.getPixelForValue(maxX);
+                const xPixel = xPixelMin + (meanVal / maxX) * (xPixelMax - xPixelMin);
+
+                const ctx = chart.ctx;
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([6, 6]);
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#ef4444'; // Bright Red
+
+                ctx.moveTo(xPixel, yAxis.top);
+                ctx.lineTo(xPixel, yAxis.bottom);
+                ctx.stroke();
+
+                // Draw Label on top of line
+                ctx.fillStyle = '#ef4444';
+                ctx.font = 'bold 11px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`Mean μ = ${meanVal.toFixed(2)}`, xPixel, yAxis.top - 8);
+                ctx.restore();
+            }
+        };
+
+        // Register custom plugin
+        Chart.register(meanLinePlugin);
+
+        // Mathematical Helper Functions
+        function factorial(num) {
+            if (num < 0) return 0;
+            if (num === 0 || num === 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= num; i++) result *= i;
+            return result;
+        }
+
+        function nCr(n, r) {
+            if (r < 0 || r > n) return 0;
+            if (r === 0 || r === n) return 1;
+            if (r > n / 2) r = n - r; // Symmetry optimization
+            let res = 1;
+            for (let i = 1; i <= r; i++) {
+                res = (res * (n - i + 1)) / i;
+            }
+            return res;
+        }
+
+        function binomialPMF(n, p, k) {
+            if (k < 0 || k > n) return 0;
+            return nCr(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+        }
+
+        function binomialCDF(n, p, k) {
+            let sum = 0;
+            for (let i = 0; i <= k; i++) {
+                sum += binomialPMF(n, p, i);
+            }
+            return sum;
+        }
+
+        // Navigation Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('text-slate-300');
+            });
+
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            const targetNav = document.getElementById(`nav-${tabId}`);
+
+            if (targetTab) targetTab.classList.remove('hidden');
+            if (targetNav) {
+                targetNav.classList.add('active-tab');
+                targetNav.classList.remove('text-slate-300');
+            }
+        }
+
+        // Set Highlight Mode for PMF Chart
+        function setHighlightMode(mode) {
+            currentHighlightMode = mode;
+            document.querySelectorAll('.hl-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'shadow-sm', 'text-slate-900', 'font-semibold');
+            });
+            const activeBtn = document.getElementById(`btn-hl-${mode}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'shadow-sm', 'text-slate-900', 'font-semibold');
+            }
+            updateBinomialModule();
+        }
+
+        // Input Listener Setup
+        function setupEventListeners() {
+            const inputN = document.getElementById('input-n');
+            const inputP = document.getElementById('input-p');
+            const rangeP = document.getElementById('range-p');
+            const inputK = document.getElementById('input-k');
+
+            inputN.addEventListener('input', updateBinomialModule);
+            
+            inputP.addEventListener('input', (e) => {
+                rangeP.value = e.target.value;
+                updateBinomialModule();
+            });
+
+            rangeP.addEventListener('input', (e) => {
+                inputP.value = e.target.value;
+                updateBinomialModule();
+            });
+
+            inputK.addEventListener('input', updateBinomialModule);
+        }
+
+        // Main Calculation and UI Render Function
+        function updateBinomialModule() {
+            const errorBanner = document.getElementById('error-banner');
+            const errorMessage = document.getElementById('error-message');
+
+            // Parse Inputs
+            const nRaw = document.getElementById('input-n').value;
+            const pRaw = document.getElementById('input-p').value;
+            const kRaw = document.getElementById('input-k').value;
+
+            const n = parseInt(nRaw, 10);
+            const p = parseFloat(pRaw);
+            const k = parseInt(kRaw, 10);
+
+            // Validation Checks
+            let errorMsg = null;
+            if (isNaN(n) || n < 1 || !Number.isInteger(Number(nRaw))) {
+                errorMsg = "Number of trials (n) must be a positive integer (n ≥ 1).";
+            } else if (isNaN(p) || p < 0 || p > 1) {
+                errorMsg = "Probability of success (p) must be a real number between 0 and 1.";
+            } else if (isNaN(k) || k < 0 || k > n || !Number.isInteger(Number(kRaw))) {
+                errorMsg = `Success threshold (k) must be an integer between 0 and n (0 ≤ k ≤ ${n}).`;
+            }
+
+            if (errorMsg) {
+                errorBanner.classList.remove('hidden');
+                errorMessage.textContent = errorMsg;
+                return;
+            } else {
+                errorBanner.classList.add('hidden');
+            }
+
+            // Calculations
+            const q = 1 - p;
+            const mean = n * p;
+            const variance = n * p * q;
+            const stdDev = Math.sqrt(variance);
+            const secondMoment = variance + (mean * mean);
+            const skewness = (variance > 0) ? ((1 - 2 * p) / stdDev) : 0;
+
+            const pmfVal = binomialPMF(n, p, k);
+            const cdfVal = binomialCDF(n, p, k);
+            const cdfCompVal = 1 - cdfVal;
+
+            // 1. Update Display Summaries
+            document.getElementById('disp-n').textContent = n;
+            document.getElementById('disp-p').textContent = p.toFixed(2);
+            document.getElementById('disp-q').textContent = q.toFixed(2);
+            document.getElementById('disp-k').textContent = k;
+
+            document.getElementById('text-n').textContent = n;
+            document.getElementById('text-p').textContent = (p * 100).toFixed(1) + '%';
+            document.getElementById('text-mean').textContent = mean.toFixed(2);
+
+            // 2. Update Statistics Cards
+            document.getElementById('stat-mean').textContent = mean.toFixed(4);
+            document.getElementById('stat-var').textContent = variance.toFixed(4);
+            document.getElementById('stat-sd').textContent = stdDev.toFixed(4);
+            document.getElementById('stat-m2').textContent = secondMoment.toFixed(4);
+            document.getElementById('stat-skew').textContent = skewness.toFixed(4);
+
+            // 3. Update PMF Section
+            document.getElementById('pmf-result').textContent = pmfVal.toFixed(4);
+            document.getElementById('pmf-percent').textContent = `(${(pmfVal * 100).toFixed(2)}%)`;
+            document.getElementById('pmf-expansion').textContent = 
+                `P(X = ${k}) = C(${n}, ${k}) × (${p.toFixed(2)})^${k} × (${q.toFixed(2)})^${n - k} = ${nCr(n, k)} × ${(Math.pow(p, k)).toExponential(3)} × ${(Math.pow(q, n - k)).toExponential(3)}`;
+            document.getElementById('pmf-explanation').textContent = 
+                `In ${n} independent trials, the probability of obtaining exactly ${k} successes is ${(pmfVal * 100).toFixed(2)}%.`;
+
+            // 4. Update CDF Section
+            document.getElementById('cdf-result').textContent = cdfVal.toFixed(4);
+            document.getElementById('cdf-percent').textContent = `(${(cdfVal * 100).toFixed(2)}%)`;
+            document.getElementById('cdf-comp-result').textContent = cdfCompVal.toFixed(4);
+            document.getElementById('cdf-comp-percent').textContent = `(${(cdfCompVal * 100).toFixed(2)}%)`;
+
+            document.querySelectorAll('.k-val').forEach(el => el.textContent = k);
+
+            // 5. Update Probability Breakdown Table
+            updateProbabilityTable(n, p, k);
+
+            // 6. Update Chart.js Graph
+            updatePMFChart(n, p, k, mean);
+
+            // Re-render MathJax if present
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise();
+            }
+        }
+
+        // Populate Table Rows
+        function updateProbabilityTable(n, p, currentK) {
+            const tbody = document.getElementById('probability-table-body');
+            tbody.innerHTML = '';
+
+            let runningCDF = 0;
+            for (let x = 0; x <= n; x++) {
+                const pmf = binomialPMF(n, p, x);
+                runningCDF += pmf;
+                const tail = 1 - runningCDF;
+
+                const isCurrentK = (x === currentK);
+                const row = document.createElement('tr');
+                row.className = isCurrentK 
+                    ? 'bg-indigo-50/80 font-bold text-indigo-950 border-l-4 border-l-indigo-600' 
+                    : 'hover:bg-slate-50 text-slate-700';
+
+                row.innerHTML = `
+                    <td class="px-4 py-2.5">${x} ${isCurrentK ? '<span class="text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded ml-1">k</span>' : ''}</td>
+                    <td class="px-4 py-2.5">${pmf.toFixed(5)}</td>
+                    <td class="px-4 py-2.5">${(pmf * 100).toFixed(2)}%</td>
+                    <td class="px-4 py-2.5">${runningCDF.toFixed(5)}</td>
+                    <td class="px-4 py-2.5">${Math.max(0, tail).toFixed(5)}</td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        // Render / Refresh Chart.js Bar Graph
+        function updatePMFChart(n, p, k, mean) {
+            const labels = [];
+            const pmfData = [];
+            const backgroundColors = [];
+            const borderColors = [];
+
+            for (let x = 0; x <= n; x++) {
+                labels.push(x.toString());
+                const prob = binomialPMF(n, p, x);
+                pmfData.push(prob);
+
+                // Determine Bar Highlighting
+                let isHighlighted = false;
+                if (currentHighlightMode === 'all') {
+                    isHighlighted = true;
+                } else if (currentHighlightMode === 'pmf' && x === k) {
+                    isHighlighted = true;
+                } else if (currentHighlightMode === 'cdf' && x <= k) {
+                    isHighlighted = true;
+                } else if (currentHighlightMode === 'tail' && x > k) {
+                    isHighlighted = true;
+                }
+
+                if (isHighlighted) {
+                    backgroundColors.push('rgba(79, 70, 229, 0.85)'); // Active Indigo
+                    borderColors.push('rgb(67, 56, 202)');
+                } else {
+                    backgroundColors.push('rgba(203, 213, 225, 0.4)'); // Light Muted Slate
+                    borderColors.push('rgb(148, 163, 184)');
+                }
+            }
+
+            const ctx = document.getElementById('binomialChart').getContext('2d');
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'P(X = x)',
+                        data: pmfData,
+                        backgroundColor: backgroundColors,
+                        borderColor: borderColors,
+                        borderWidth: 1.5,
+                        borderRadius: 4,
+                        barPercentage: 0.85
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        meanLineValue: mean,
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            titleFont: { family: 'JetBrains Mono', size: 13, weight: 'bold' },
+                            bodyFont: { family: 'JetBrains Mono', size: 12 },
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    return `X = ${tooltipItems[0].label}`;
+                                },
+                                label: function(context) {
+                                    const val = context.parsed.y;
+                                    const pct = (val * 100).toFixed(2);
+                                    return `P(X = ${context.label}) = ${val.toFixed(4)} (${pct}%)`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Number of Successes (X)',
+                                font: { family: 'Inter', size: 12, weight: '600' },
+                                color: '#475569'
+                            },
+                            grid: { display: false }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Probability P(X)',
+                                font: { family: 'Inter', size: 12, weight: '600' },
+                                color: '#475569'
+                            },
+                            beginAtZero: true,
+                            grid: { color: '#e2e8f0' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize Application on DOM Load
+        window.onload = function() {
+            setupEventListeners();
+            updateBinomialModule();
+        };
+    </script>
+</body>
+</html>
