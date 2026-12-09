@@ -1,0 +1,1463 @@
+<!-- ... existing code ... -->
+                    <!-- Status Pill on Mobile -->
+                    <span class="md:hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800 border border-indigo-200">
+                        Modules 1 &amp; 2 Active
+                    </span>
+                </div>
+<!-- ... existing code ... -->
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchView('normal')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm shadow-sm transition-colors">
+                            Start Module 1: Normal &rarr;
+                        </button>
+                        <button onclick="switchView('exponential')" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-medium text-sm shadow-sm transition-colors">
+                            Explore Module 2: Exponential &rarr;
+                        </button>
+                        <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            Modules 1 &amp; 2 Live: Full Interactive Simulations
+                        </div>
+                    </div>
+                </div>
+            </div>
+<!-- ... existing code ... -->
+        <!-- =====================================================================
+             MODULE 1: NORMAL DISTRIBUTION — MANUFACTURING QUALITY CONTROL
+             ===================================================================== -->
+        <section id="view-normal" class="view-section hidden space-y-6">
+            <!-- Module Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-semibold text-indigo-600 uppercase tracking-wider mb-1">
+                        <span>Module 01</span>
+                        <span>•</span>
+                        <span>Continuous Probability &bull; Live Interactive Lab</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Normal Distribution — Manufacturing Quality Control</h1>
+                </div>
+                <button onclick="switchView('home')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 text-xs font-medium transition-colors">
+                    &larr; Back to Home
+                </button>
+            </div>
+
+            <!-- Section 1: Industry Problem Statement -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">1</span>
+                    <h2 class="text-base font-bold text-slate-900">Industry Problem Statement</h2>
+                </div>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    A precision CNC machining line manufactures hardened steel drive shafts with a <strong>target diameter of 10.00 mm</strong>. Due to minor tool wear, spindle vibration, and thermal fluctuations, produced shaft diameters follow a <strong>Normal (Gaussian) Distribution</strong> with mean <strong>&mu; = 10.00 mm</strong> and standard deviation <strong>&sigma; = 0.05 mm</strong>. Quality control sets a <strong>Lower Specification Limit (LSL) = 9.90 mm</strong> and an <strong>Upper Specification Limit (USL) = 10.10 mm</strong>. Shafts below LSL are undersized scrap, while shafts above USL are oversized defects. Explore how process centering and variation affect manufacturing yield.
+                </p>
+            </div>
+
+            <!-- Main Two-Column Grid for Controls & Visuals -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left Column: Input Parameters + Mathematical Formula -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Section 2: Input Parameters -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">2</span>
+                                <h2 class="text-base font-bold text-slate-900">Input Parameters</h2>
+                            </div>
+                            <button onclick="resetNormalDefaults()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+                                Reset Defaults
+                            </button>
+                        </div>
+
+                        <!-- Quick Scenario Presets -->
+                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <span class="text-[11px] font-semibold text-slate-400 uppercase mr-1">Presets:</span>
+                            <button onclick="applyNormalPreset(10.00, 0.05, 9.90, 10.10, 10.02)" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium border border-indigo-200 transition-colors">
+                                Default (&plusmn;2&sigma;)
+                            </button>
+                            <button onclick="applyNormalPreset(10.00, 0.033, 9.90, 10.10, 10.02)" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-medium border border-emerald-200 transition-colors">
+                                High Precision (&plusmn;3&sigma;)
+                            </button>
+                            <button onclick="applyNormalPreset(10.04, 0.05, 9.90, 10.10, 10.08)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-medium border border-amber-200 transition-colors">
+                                Tool Drift (&mu;=10.04)
+                            </button>
+                        </div>
+
+                        <!-- Inline Validation Error Banner -->
+                        <div id="norm-validation-error" class="hidden rounded-xl bg-rose-50 border border-rose-300 p-3.5 text-xs text-rose-800 flex items-start gap-2.5">
+                            <span class="font-bold text-rose-600 text-sm leading-none">!</span>
+                            <div>
+                                <p class="font-bold text-rose-900">Invalid Parameter Input</p>
+                                <p id="norm-validation-msg" class="mt-0.5 leading-relaxed">Please ensure standard deviation &sigma; &gt; 0 and Lower Limit &lt; Upper Limit.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mean Diameter (μ) -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="norm-mean-num" class="text-xs font-semibold text-slate-700">Mean Diameter (&mu;) [mm]</label>
+                                <div class="flex items-center gap-1">
+                                    <input id="norm-mean-num" type="number" step="0.01" value="10.00"
+                                           oninput="handleNormalInput('mean', 'number')"
+                                           class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold text-right text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <span class="text-xs text-slate-500 font-medium">mm</span>
+                                </div>
+                            </div>
+                            <input id="norm-mean-range" type="range" min="9.70" max="10.30" step="0.005" value="10.00"
+                                   oninput="handleNormalInput('mean', 'range')"
+                                   class="w-full accent-indigo-600 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>9.70 mm</span>
+                                <span>Target: 10.00 mm</span>
+                                <span>10.30 mm</span>
+                            </div>
+                        </div>
+
+                        <!-- Standard Deviation (σ) -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="norm-sd-num" class="text-xs font-semibold text-slate-700">Standard Deviation (&sigma;) [mm]</label>
+                                <div class="flex items-center gap-1">
+                                    <input id="norm-sd-num" type="number" step="0.005" min="0.001" value="0.05"
+                                           oninput="handleNormalInput('sd', 'number')"
+                                           class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold text-right text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <span class="text-xs text-slate-500 font-medium">mm</span>
+                                </div>
+                            </div>
+                            <input id="norm-sd-range" type="range" min="0.01" max="0.20" step="0.005" value="0.05"
+                                   oninput="handleNormalInput('sd', 'range')"
+                                   class="w-full accent-indigo-600 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>0.01 mm (Tight)</span>
+                                <span>0.20 mm (Wide Spread)</span>
+                            </div>
+                        </div>
+
+                        <!-- Specification Limits: LSL and USL -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-100">
+                            <div class="space-y-1">
+                                <label for="norm-lsl-num" class="block text-xs font-semibold text-rose-700">Lower Limit (LSL) [mm]</label>
+                                <input id="norm-lsl-num" type="number" step="0.01" value="9.90"
+                                       oninput="handleNormalInput('lsl', 'number')"
+                                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                <input id="norm-lsl-range" type="range" min="9.60" max="10.20" step="0.01" value="9.90"
+                                       oninput="handleNormalInput('lsl', 'range')"
+                                       class="w-full accent-rose-600 cursor-pointer">
+                            </div>
+                            <div class="space-y-1">
+                                <label for="norm-usl-num" class="block text-xs font-semibold text-amber-700">Upper Limit (USL) [mm]</label>
+                                <input id="norm-usl-num" type="number" step="0.01" value="10.10"
+                                       oninput="handleNormalInput('usl', 'number')"
+                                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <input id="norm-usl-range" type="range" min="9.80" max="10.40" step="0.01" value="10.10"
+                                       oninput="handleNormalInput('usl', 'range')"
+                                       class="w-full accent-amber-600 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Selected Diameter x for PDF evaluation -->
+                        <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="norm-x-num" class="text-xs font-semibold text-slate-700">Selected Diameter (x) for PDF f(x)</label>
+                                <div class="flex items-center gap-1">
+                                    <input id="norm-x-num" type="number" step="0.01" value="10.02"
+                                           oninput="handleNormalInput('x', 'number')"
+                                           class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold text-right text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <span class="text-xs text-slate-500 font-medium">mm</span>
+                                </div>
+                            </div>
+                            <input id="norm-x-range" type="range" min="9.70" max="10.30" step="0.005" value="10.02"
+                                   oninput="handleNormalInput('x', 'range')"
+                                   class="w-full accent-slate-700 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Mathematical Formula -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">3</span>
+                            <h2 class="text-base font-bold text-slate-900">Mathematical Formula</h2>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center space-y-2">
+                            <p class="text-xs font-semibold text-slate-500 uppercase">Normal Probability Density Function (PDF)</p>
+                            <div class="text-sm sm:text-base font-mono text-slate-900 overflow-x-auto py-1">
+                                f(x) = <span class="inline-block align-middle text-center"><span class="block border-b border-slate-800 px-1">1</span><span class="block px-1">&sigma;&radic;(2&pi;)</span></span> &middot; exp<span class="text-slate-700">(&minus;<span class="inline-block align-middle text-center"><span class="block border-b border-slate-700 px-1">(x &minus; &mu;)<sup>2</sup></span><span class="block px-1">2&sigma;<sup>2</sup></span></span>)</span>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                                <span class="font-semibold text-slate-800">1. Z-Score Standardization:</span>
+                                <code class="ml-1 text-indigo-700 font-mono">z = (x &minus; &mu;) / &sigma;</code>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                                <span class="font-semibold text-slate-800">2. Acceptable Yield (CDF):</span>
+                                <code class="ml-1 text-emerald-700 font-mono">P(LSL &le; X &le; USL) = &Phi;(z<sub>USL</sub>) &minus; &Phi;(z<sub>LSL</sub>)</code>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                                <span class="font-semibold text-slate-800">3. Defect Regions:</span>
+                                <code class="ml-1 text-rose-700 font-mono">P(X &lt; LSL) = &Phi;(z<sub>LSL</sub>)</code> &amp;
+                                <code class="text-amber-700 font-mono">P(X &gt; USL) = 1 &minus; &Phi;(z<sub>USL</sub>)</code>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Interactive Calculation + Dynamic Visualization -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- Section 4: Interactive Calculation Section -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">4</span>
+                                <h2 class="text-base font-bold text-slate-900">Interactive Quality-Control Calculations</h2>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                Live CDF &amp; PDF Engine
+                            </span>
+                        </div>
+
+                        <!-- 5 Required Calculations Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <!-- 1. PDF at selected diameter x -->
+                            <div class="rounded-xl bg-indigo-50/60 border border-indigo-200 p-3.5">
+                                <span class="block text-[11px] uppercase tracking-wider text-indigo-800 font-semibold">1. Density at x = <span id="norm-res-x-lbl">10.02</span> mm</span>
+                                <span id="norm-res-pdf" class="block text-xl font-bold text-indigo-900 mt-1">7.3654 mm<sup>&minus;1</sup></span>
+                                <span id="norm-res-zx" class="block text-xs text-indigo-700/80 mt-0.5">z<sub>x</sub> = +0.40</span>
+                            </div>
+
+                            <!-- 2. Acceptable Probability P(LSL <= X <= USL) -->
+                            <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5">
+                                <span class="block text-[11px] uppercase tracking-wider text-emerald-800 font-semibold">2. Acceptable P(LSL &le; X &le; USL)</span>
+                                <span id="norm-res-accept" class="block text-xl font-bold text-emerald-800 mt-1">0.9545 (95.45%)</span>
+                                <span id="norm-res-zrange" class="block text-xs text-emerald-700/80 mt-0.5">z &isin; [&minus;2.00, +2.00]</span>
+                            </div>
+
+                            <!-- 5. Total Expected Defective % -->
+                            <div class="rounded-xl bg-slate-900 text-white p-3.5 sm:col-span-2 lg:col-span-1">
+                                <span class="block text-[11px] uppercase tracking-wider text-slate-300 font-semibold">5. Total Expected Defective</span>
+                                <span id="norm-res-defect-pct" class="block text-xl font-bold text-rose-400 mt-1">4.55%</span>
+                                <span id="norm-res-defect-ppm" class="block text-xs text-slate-300 mt-0.5">&approx; 46 defective per 1,000 shafts</span>
+                            </div>
+
+                            <!-- 3. Below Lower Limit P(X < LSL) -->
+                            <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3.5 sm:col-span-1 lg:col-span-1">
+                                <span class="block text-[11px] uppercase tracking-wider text-rose-800 font-semibold">3. Below LSL: P(X &lt; LSL)</span>
+                                <span id="norm-res-below" class="block text-lg font-bold text-rose-800 mt-1">0.0228 (2.28%)</span>
+                                <span id="norm-res-zlow" class="block text-xs text-rose-700/80 mt-0.5">Undersized scrap (z<sub>LSL</sub> = &minus;2.00)</span>
+                            </div>
+
+                            <!-- 4. Above Upper Limit P(X > USL) -->
+                            <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5 sm:col-span-1 lg:col-span-2">
+                                <span class="block text-[11px] uppercase tracking-wider text-amber-900 font-semibold">4. Above USL: P(X &gt; USL)</span>
+                                <span id="norm-res-above" class="block text-lg font-bold text-amber-800 mt-1">0.0228 (2.28%)</span>
+                                <span id="norm-res-zhigh" class="block text-xs text-amber-800/80 mt-0.5">Oversized rework/scrap (z<sub>USL</sub> = +2.00)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Dynamic Visualization -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">5</span>
+                                <h2 class="text-base font-bold text-slate-900">Dynamic Probability Density Curve</h2>
+                            </div>
+                            <!-- Color Legend -->
+                            <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+                                <span class="inline-flex items-center gap-1.5 text-rose-700">
+                                    <span class="w-3 h-3 rounded-sm bg-rose-500/35 border border-rose-600"></span>
+                                    Below LSL
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 text-emerald-700">
+                                    <span class="w-3 h-3 rounded-sm bg-emerald-500/30 border border-emerald-600"></span>
+                                    Acceptable
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 text-amber-700">
+                                    <span class="w-3 h-3 rounded-sm bg-amber-500/35 border border-amber-600"></span>
+                                    Above USL
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Responsive Canvas Container -->
+                        <div class="w-full h-72 sm:h-80 bg-slate-50 rounded-xl border border-slate-200 relative overflow-hidden">
+                            <canvas id="canvas-normal" class="w-full h-full block"></canvas>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 px-1 gap-2">
+                            <span>Horizontal Axis: Shaft Diameter X (mm)</span>
+                            <span>Vertical Axis: Probability Density f(x) (mm<sup>&minus;1</sup>)</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Section 6: Plain-Language Quality-Control Interpretation -->
+            <div class="bg-indigo-50/80 rounded-2xl border border-indigo-200 p-6 space-y-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">6</span>
+                    <h2 class="text-base font-bold text-slate-900">Plain-Language Quality-Control Interpretation</h2>
+                </div>
+                <p id="norm-interpretation-text" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    With a mean diameter of <strong>10.00 mm</strong> and standard deviation of <strong>0.05 mm</strong>, the tolerance window of <strong>[9.90 mm, 10.10 mm]</strong> spans <strong>&plusmn;2.00 standard deviations</strong> around the mean. Approximately <strong>95.45%</strong> of shafts (954 out of every 1,000 produced) meet quality specifications, while <strong>4.55%</strong> (about 46 per 1,000) are defective—split evenly between undersized scrap (2.28%) and oversized parts (2.28%).
+                </p>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MODULE 2: EXPONENTIAL DISTRIBUTION — CLOUD REQUEST INTER-ARRIVAL TIME
+             ===================================================================== -->
+        <section id="view-exponential" class="view-section hidden space-y-6">
+            <!-- Module Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-semibold text-teal-600 uppercase tracking-wider mb-1">
+                        <span>Module 02</span>
+                        <span>•</span>
+                        <span>Continuous Probability &bull; Live Interactive Lab</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Exponential Distribution — Cloud Request Inter-arrival Time</h1>
+                </div>
+                <button onclick="switchView('home')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 text-xs font-medium transition-colors">
+                    &larr; Back to Home
+                </button>
+            </div>
+
+            <!-- Section 1: Industry Problem Statement + Key Modeling Assumptions -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-teal-100 text-teal-700 text-xs font-bold flex items-center justify-center">1</span>
+                    <h2 class="text-base font-bold text-slate-900">Industry Problem Statement</h2>
+                </div>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    An AI inference microservice receives API calls from client applications at an average rate of <strong>&lambda; = 12 requests per minute</strong>. Assuming requests arrive independently at a steady average pace, the elapsed time <strong>T</strong> between one incoming request and the next—known as the <strong>inter-arrival time</strong>—follows an <strong>Exponential Distribution</strong>. Cloud engineers model these waiting gaps to size request buffers, configure auto-scaling triggers, and predict idle intervals.
+                </p>
+
+                <!-- Prominent Modeling Assumptions & Clarification Box -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                    <div class="rounded-xl bg-sky-50 border border-sky-200 p-3.5 text-xs text-sky-900 leading-relaxed">
+                        <p class="font-bold text-sky-950 mb-1">Assumption: Constant-Rate Poisson Arrival Process</p>
+                        This model assumes requests follow a <strong>homogeneous (constant-rate) Poisson arrival process</strong>, where the average arrival rate <strong>&lambda;</strong> remains steady over the observation window and arrivals occur independently without scheduled batching.
+                    </div>
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 leading-relaxed">
+                        <p class="font-bold text-amber-950 mb-1">Important Distinction: Inter-arrival Time &ne; Response Time</p>
+                        <strong>Inter-arrival time (T)</strong> measures the gap <em>between two consecutive incoming requests</em> at the API gateway. It is <strong>not</strong> equivalent to <strong>server response time</strong> (latency/processing duration needed to execute a request).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Two-Column Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left Column: Input Parameters + Mathematical Formula -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Section 2: Input Parameters -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-teal-100 text-teal-700 text-xs font-bold flex items-center justify-center">2</span>
+                                <h2 class="text-base font-bold text-slate-900">Input Parameters</h2>
+                            </div>
+                            <button onclick="resetExpDefaults()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+                                Reset Defaults
+                            </button>
+                        </div>
+
+                        <!-- Quick Scenario Presets -->
+                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <span class="text-[11px] font-semibold text-slate-400 uppercase mr-1">Presets:</span>
+                            <button onclick="applyExpPreset(12, 5, 3, 8)" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-medium border border-teal-200 transition-colors">
+                                Standard (&lambda;=12/min)
+                            </button>
+                            <button onclick="applyExpPreset(30, 2, 2, 5)" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-medium border border-indigo-200 transition-colors">
+                                High Traffic (&lambda;=30/min)
+                            </button>
+                            <button onclick="applyExpPreset(4, 15, 10, 25)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium border border-slate-200 transition-colors">
+                                Off-Peak (&lambda;=4/min)
+                            </button>
+                        </div>
+
+                        <!-- Inline Validation Error Banner -->
+                        <div id="exp-validation-error" class="hidden rounded-xl bg-rose-50 border border-rose-300 p-3.5 text-xs text-rose-800 flex items-start gap-2.5">
+                            <span class="font-bold text-rose-600 text-sm leading-none">!</span>
+                            <div>
+                                <p class="font-bold text-rose-900">Invalid Parameter Input</p>
+                                <p id="exp-validation-msg" class="mt-0.5 leading-relaxed">Please ensure &lambda; &gt; 0, t &ge; 0, and t₂ &ge; t₁ &ge; 0.</p>
+                            </div>
+                        </div>
+
+                        <!-- Arrival Rate λ (requests per minute) -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="exp-lambda-num" class="text-xs font-semibold text-slate-700">Arrival Rate (&lambda;) [req/min]</label>
+                                <div class="flex items-center gap-1">
+                                    <input id="exp-lambda-num" type="number" step="0.5" min="0.1" value="12"
+                                           oninput="handleExpInput('lambda', 'number')"
+                                           class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold text-right text-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                    <span class="text-xs text-slate-500 font-medium">req/min</span>
+                                </div>
+                            </div>
+                            <input id="exp-lambda-range" type="range" min="1" max="60" step="0.5" value="12"
+                                   oninput="handleExpInput('lambda', 'range')"
+                                   class="w-full accent-teal-600 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>1 req/min (Slow)</span>
+                                <span>12 req/min (Default)</span>
+                                <span>60 req/min (1/sec)</span>
+                            </div>
+                        </div>
+
+                        <!-- Time Threshold t (seconds) -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="exp-t-num" class="text-xs font-semibold text-slate-700">Time Threshold (t) [seconds]</label>
+                                <div class="flex items-center gap-1">
+                                    <input id="exp-t-num" type="number" step="0.5" min="0" value="5"
+                                           oninput="handleExpInput('t', 'number')"
+                                           class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold text-right text-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                    <span class="text-xs text-slate-500 font-medium">sec</span>
+                                </div>
+                            </div>
+                            <input id="exp-t-range" type="range" min="0" max="30" step="0.5" value="5"
+                                   oninput="handleExpInput('t', 'range')"
+                                   class="w-full accent-teal-600 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>0 sec</span>
+                                <span>15 sec</span>
+                                <span>30 sec</span>
+                            </div>
+                        </div>
+
+                        <!-- Conditional Memoryless Inputs: t1 and t2 -->
+                        <div class="space-y-2.5 pt-2 border-t border-slate-100">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-800">Memoryless Interval Inputs (t<sub>2</sub> &ge; t<sub>1</sub> &ge; 0)</span>
+                                <span class="text-[11px] text-indigo-600 font-semibold">For P(T &gt; t<sub>2</sub> | T &gt; t<sub>1</sub>)</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="space-y-1">
+                                    <label for="exp-t1-num" class="block text-xs font-semibold text-slate-700">Already Waited (t<sub>1</sub>) [sec]</label>
+                                    <input id="exp-t1-num" type="number" step="0.5" min="0" value="3"
+                                           oninput="handleExpInput('t1', 'number')"
+                                           class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <input id="exp-t1-range" type="range" min="0" max="25" step="0.5" value="3"
+                                           oninput="handleExpInput('t1', 'range')"
+                                           class="w-full accent-indigo-600 cursor-pointer">
+                                </div>
+                                <div class="space-y-1">
+                                    <label for="exp-t2-num" class="block text-xs font-semibold text-slate-700">Total Wait (t<sub>2</sub>) [sec]</label>
+                                    <input id="exp-t2-num" type="number" step="0.5" min="0" value="8"
+                                           oninput="handleExpInput('t2', 'number')"
+                                           class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <input id="exp-t2-range" type="range" min="0" max="30" step="0.5" value="8"
+                                           oninput="handleExpInput('t2', 'range')"
+                                           class="w-full accent-indigo-600 cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Unit Conversion Readout -->
+                        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs space-y-1.5">
+                            <p class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Automatic Unit Conversion</p>
+                            <div class="flex flex-wrap items-center justify-between gap-1 text-slate-700">
+                                <span>Rate (&lambda;<sub>sec</sub> = &lambda; / 60):</span>
+                                <span id="exp-conv-lambda" class="font-mono font-bold text-teal-700">12 req/min = 0.2000 req/sec</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-1 text-slate-700">
+                                <span>Threshold (t<sub>min</sub> = t / 60):</span>
+                                <span id="exp-conv-t" class="font-mono font-semibold text-slate-800">5.0 sec = 0.0833 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Mathematical Formula -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-teal-100 text-teal-700 text-xs font-bold flex items-center justify-center">3</span>
+                            <h2 class="text-base font-bold text-slate-900">Mathematical Formulas</h2>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center space-y-1.5">
+                            <p class="text-xs font-semibold text-slate-500 uppercase">Exponential Probability Density Function (PDF)</p>
+                            <p class="text-sm sm:text-base font-mono text-slate-900">
+                                f(t) = &lambda; &middot; e<sup>&minus;&lambda;t</sup>, &nbsp; t &ge; 0
+                            </p>
+                        </div>
+
+                        <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex justify-between items-center gap-2">
+                                <span class="font-semibold text-slate-800">1. Mean &amp; Variance:</span>
+                                <code class="text-teal-700 font-mono">E[T] = 1/&lambda;, &nbsp; Var(T) = 1/&lambda;&sup2;</code>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex justify-between items-center gap-2">
+                                <span class="font-semibold text-slate-800">2. CDF (Arrival &le; t):</span>
+                                <code class="text-teal-700 font-mono">P(T &le; t) = 1 &minus; e<sup>&minus;&lambda;t</sup></code>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex justify-between items-center gap-2">
+                                <span class="font-semibold text-slate-800">3. Tail (Gap &gt; t):</span>
+                                <code class="text-amber-700 font-mono">P(T &gt; t) = e<sup>&minus;&lambda;t</sup></code>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-indigo-50/70 border border-indigo-100">
+                                <span class="font-semibold text-indigo-950 block mb-0.5">4. Memoryless Property (t<sub>2</sub> &ge; t<sub>1</sub>):</span>
+                                <code class="text-indigo-700 font-mono">P(T &gt; t<sub>2</sub> | T &gt; t<sub>1</sub>) = P(T &gt; t<sub>2</sub> &minus; t<sub>1</sub>) = e<sup>&minus;&lambda;(t<sub>2</sub> &minus; t<sub>1</sub>)</sup></code>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Interactive Calculation + Dynamic Visualization -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- Section 4: Interactive Calculation Section -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-teal-100 text-teal-700 text-xs font-bold flex items-center justify-center">4</span>
+                                <h2 class="text-base font-bold text-slate-900">Interactive Inter-arrival Calculations</h2>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                                Live Exponential Engine
+                            </span>
+                        </div>
+
+                        <!-- 5 Required Calculations Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- 1. Mean inter-arrival time = 1/λ -->
+                            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+                                <span class="block text-[11px] uppercase tracking-wider text-slate-500 font-semibold">1. Mean Inter-arrival Time (1/&lambda;)</span>
+                                <span id="exp-res-mean-sec" class="block text-xl font-bold text-slate-900 mt-1">5.0000 seconds</span>
+                                <span id="exp-res-mean-min" class="block text-xs text-slate-600 mt-0.5">Equivalent to 0.0833 minutes</span>
+                            </div>
+
+                            <!-- 2. Variance of inter-arrival time = 1/λ² -->
+                            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+                                <span class="block text-[11px] uppercase tracking-wider text-slate-500 font-semibold">2. Variance Var(T) = 1/&lambda;&sup2;</span>
+                                <span id="exp-res-var-sec" class="block text-xl font-bold text-slate-900 mt-1">25.0000 seconds&sup2;</span>
+                                <span id="exp-res-var-min" class="block text-xs text-slate-600 mt-0.5">0.006944 minutes&sup2; (SD &sigma; = 5.0000 sec)</span>
+                            </div>
+
+                            <!-- 3. P(T <= t) -->
+                            <div class="rounded-xl bg-teal-50/70 border border-teal-200 p-4">
+                                <span class="block text-[11px] uppercase tracking-wider text-teal-800 font-semibold">3. Arrival Within t: P(T &le; <span id="exp-lbl-t1">5.0</span> s)</span>
+                                <span id="exp-res-cdf" class="block text-xl font-bold text-teal-800 mt-1">0.6321 (63.21%)</span>
+                                <span class="block text-xs text-teal-700/80 mt-0.5">Dimensionless probability &bull; Next request arrives &le; t</span>
+                            </div>
+
+                            <!-- 4. P(T > t) -->
+                            <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-4">
+                                <span class="block text-[11px] uppercase tracking-wider text-amber-900 font-semibold">4. Gap Longer Than t: P(T &gt; <span id="exp-lbl-t2">5.0</span> s)</span>
+                                <span id="exp-res-tail" class="block text-xl font-bold text-amber-800 mt-1">0.3679 (36.79%)</span>
+                                <span class="block text-xs text-amber-800/80 mt-0.5">Dimensionless probability &bull; Idle gap exceeds t</span>
+                            </div>
+
+                            <!-- 5. Conditional Memoryless Probability P(T > t2 | T > t1) -->
+                            <div class="rounded-xl bg-indigo-50/80 border border-indigo-200 p-4 sm:col-span-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="block text-[11px] uppercase tracking-wider text-indigo-900 font-semibold">
+                                        5. Memoryless Conditional Probability: P(T &gt; <span id="exp-lbl-cond-t2">8.0</span> s | T &gt; <span id="exp-lbl-cond-t1">3.0</span> s)
+                                    </span>
+                                    <span id="exp-res-dt-badge" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-mono font-semibold">
+                                        &Delta;t = t<sub>2</sub> &minus; t<sub>1</sub> = 5.0 sec
+                                    </span>
+                                </div>
+                                <div class="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+                                    <span id="exp-res-cond" class="text-xl font-bold text-indigo-900">0.3679 (36.79%)</span>
+                                    <span id="exp-res-uncond-dt" class="text-xs font-medium text-indigo-700">
+                                        Equals unconditional P(T &gt; 5.0 s) = 0.3679 (36.79%)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Dynamic Visualization -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-teal-100 text-teal-700 text-xs font-bold flex items-center justify-center">5</span>
+                                <h2 class="text-base font-bold text-slate-900">Dynamic Exponential Density Curve f(t)</h2>
+                            </div>
+                            <!-- Shading Mode Selector -->
+                            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs">
+                                <button id="exp-shade-cdf-btn" onclick="setExpShadeMode('cdf')" class="px-2.5 py-1 rounded-lg bg-white text-teal-700 font-semibold shadow-sm transition-colors">
+                                    Shade P(T &le; t)
+                                </button>
+                                <button id="exp-shade-tail-btn" onclick="setExpShadeMode('tail')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-medium transition-colors">
+                                    Shade P(T &gt; t)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Legend -->
+                        <div class="flex flex-wrap items-center gap-4 text-xs font-medium px-1">
+                            <span class="inline-flex items-center gap-1.5 text-teal-700">
+                                <span class="w-3 h-3 rounded-sm bg-teal-500/30 border border-teal-600"></span>
+                                P(T &le; t): Request arrives within t sec
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-amber-700">
+                                <span class="w-3 h-3 rounded-sm bg-amber-500/25 border border-amber-600"></span>
+                                P(T &gt; t): Gap exceeds t sec
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-indigo-700">
+                                <span class="w-3 h-0.5 bg-indigo-600 inline-block"></span>
+                                Mean E[T] = 1/&lambda;
+                            </span>
+                        </div>
+
+                        <!-- Responsive Canvas Container -->
+                        <div class="w-full h-72 sm:h-80 bg-slate-50 rounded-xl border border-slate-200 relative overflow-hidden">
+                            <canvas id="canvas-exponential" class="w-full h-full block"></canvas>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 px-1 gap-2">
+                            <span>Horizontal Axis: Inter-arrival Time T (seconds)</span>
+                            <span>Vertical Axis: Probability Density f(t) (sec<sup>&minus;1</sup>)</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Section 6: Plain-Language Interpretation & Memoryless Property -->
+            <div class="bg-teal-50/80 rounded-2xl border border-teal-200 p-6 space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">6</span>
+                    <h2 class="text-base font-bold text-slate-900">Plain-Language Cloud Operations &amp; Memoryless Property Interpretation</h2>
+                </div>
+                <p id="exp-interpretation-text" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    At an arrival rate of <strong>12.0 requests per minute</strong> (<strong>0.2000 requests/second</strong>), incoming API requests are separated on average by <strong>5.0000 seconds</strong> (with variance <strong>25.0000 seconds&sup2;</strong>). There is a <strong>63.21%</strong> chance the next request arrives within <strong>5.0 seconds</strong>, and a <strong>36.79%</strong> chance the gateway experiences a quiet gap longer than <strong>5.0 seconds</strong>.
+                </p>
+                <div class="rounded-xl bg-white/90 border border-teal-200/80 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <p class="font-bold text-indigo-900 mb-1">Why is the Exponential Distribution "Memoryless"?</p>
+                    <p id="exp-memoryless-text">
+                        Suppose the server has already waited <strong>t<sub>1</sub> = 3.0 seconds</strong> without receiving a request. The probability of waiting past <strong>t<sub>2</sub> = 8.0 seconds</strong> total (an additional <strong>5.0 seconds</strong>) is <strong>36.79%</strong>—the exact same probability as waiting <strong>5.0 seconds</strong> from scratch! Because Poisson arrivals are completely random and independent, past waiting time gives zero advantage or warning about when the next request will arrive.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MODULE 3: CENTRAL LIMIT THEOREM — WAREHOUSE PROCESSING TIME
+             ===================================================================== -->
+<!-- ... existing code ... -->
+    <!-- Application Navigation & Schematic Canvas Rendering Script -->
+    <script>
+        // Current active view state
+        let currentView = 'home';
+
+        // State object for Module 1: Normal Distribution
+        const normalState = {
+            mean: 10.00,
+            sd: 0.05,
+            lsl: 9.90,
+            usl: 10.10,
+            x: 10.02,
+            isValid: true
+        };
+
+        // State object for Module 2: Exponential Distribution
+        const expState = {
+            lambdaPerMin: 12,
+            lambdaPerSec: 0.2,
+            tSec: 5,
+            t1Sec: 3,
+            t2Sec: 8,
+            shadeMode: 'cdf', // 'cdf' highlights P(T <= t), 'tail' highlights P(T > t)
+            isValid: true
+        };
+
+        /**
+         * Switches between 'home', 'normal', 'exponential', and 'clt' views.
+         * Updates navigation button styles and redraws responsive canvases when visible.
+         */
+        function switchView(viewName) {
+            currentView = viewName;
+
+            // Hide all view sections
+            document.querySelectorAll('.view-section').forEach((sec) => {
+                sec.classList.add('hidden');
+            });
+
+            // Show selected view section
+            const activeSection = document.getElementById(`view-${viewName}`);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+
+            // Update navigation button active styles
+            document.querySelectorAll('.nav-btn').forEach((btn) => {
+                const isSelected = btn.getAttribute('data-view') === viewName;
+                if (isSelected) {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-colors bg-indigo-50 text-indigo-700 font-semibold';
+                } else {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100 hover:text-slate-900';
+                }
+            });
+
+            // Render active canvas once layout settles
+            requestAnimationFrame(() => {
+                renderActiveCanvas();
+            });
+        }
+
+        /**
+         * Normal Probability Density Function f(x; mu, sigma)
+         */
+        function normalPDF(x, mu, sigma) {
+            if (sigma <= 0) return 0;
+            const z = (x - mu) / sigma;
+            return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+        }
+
+        /**
+         * Standard Normal Cumulative Distribution Function Phi(z)
+         * High-accuracy Abramowitz & Stegun 7.1.26 approximation (max error < 1.5e-7)
+         */
+        function standardNormalCDF(z) {
+            const sign = z < 0 ? -1 : 1;
+            const absZ = Math.abs(z) / Math.sqrt(2);
+            const t = 1.0 / (1.0 + 0.3275911 * absZ);
+            const a1 = 0.254829592;
+            const a2 = -0.284496736;
+            const a3 = 1.421413741;
+            const a4 = -1.453152027;
+            const a5 = 1.061405429;
+            const erf = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-absZ * absZ);
+            return 0.5 * (1.0 + sign * erf);
+        }
+
+        /**
+         * General Normal Cumulative Distribution Function P(X <= x)
+         */
+        function normalCDF(x, mu, sigma) {
+            if (sigma <= 0) return 0;
+            return standardNormalCDF((x - mu) / sigma);
+        }
+
+        /**
+         * Synchronizes numeric inputs and range sliders for Module 1 and triggers immediate updates
+         */
+        function handleNormalInput(param, source) {
+            const numEl = document.getElementById(`norm-${param}-num`);
+            const rangeEl = document.getElementById(`norm-${param}-range`);
+            if (!numEl || !rangeEl) return;
+
+            let val = parseFloat(source === 'range' ? rangeEl.value : numEl.value);
+
+            if (source === 'range') {
+                numEl.value = val;
+            } else if (!isNaN(val)) {
+                const minR = parseFloat(rangeEl.min);
+                const maxR = parseFloat(rangeEl.max);
+                rangeEl.value = Math.min(Math.max(val, minR), maxR);
+            }
+
+            updateNormalModule();
+        }
+
+        /**
+         * Applies engineering scenario presets to Module 1
+         */
+        function applyNormalPreset(mean, sd, lsl, usl, x) {
+            document.getElementById('norm-mean-num').value = mean;
+            document.getElementById('norm-mean-range').value = mean;
+
+            document.getElementById('norm-sd-num').value = sd;
+            document.getElementById('norm-sd-range').value = sd;
+
+            document.getElementById('norm-lsl-num').value = lsl;
+            document.getElementById('norm-lsl-range').value = lsl;
+
+            document.getElementById('norm-usl-num').value = usl;
+            document.getElementById('norm-usl-range').value = usl;
+
+            document.getElementById('norm-x-num').value = x;
+            document.getElementById('norm-x-range').value = x;
+
+            updateNormalModule();
+        }
+
+        /**
+         * Resets Module 1 to default CNC shaft parameters
+         */
+        function resetNormalDefaults() {
+            applyNormalPreset(10.00, 0.05, 9.90, 10.10, 10.02);
+        }
+
+        /**
+         * Validates inputs, calculates Normal PDF & CDF probabilities, updates DOM & interpretation, and draws bell curve
+         */
+        function updateNormalModule() {
+            const mean = parseFloat(document.getElementById('norm-mean-num').value);
+            const sd = parseFloat(document.getElementById('norm-sd-num').value);
+            const lsl = parseFloat(document.getElementById('norm-lsl-num').value);
+            const usl = parseFloat(document.getElementById('norm-usl-num').value);
+            const x = parseFloat(document.getElementById('norm-x-num').value);
+
+            const errorBox = document.getElementById('norm-validation-error');
+            const errorMsg = document.getElementById('norm-validation-msg');
+
+            if (isNaN(mean) || isNaN(sd) || isNaN(lsl) || isNaN(usl) || isNaN(x)) {
+                normalState.isValid = false;
+                errorBox.classList.remove('hidden');
+                errorMsg.textContent = 'All input fields must contain valid numeric values.';
+                if (currentView === 'normal') drawNormalChart();
+                return;
+            }
+
+            if (sd <= 0) {
+                normalState.isValid = false;
+                errorBox.classList.remove('hidden');
+                errorMsg.textContent = `Standard deviation (σ = ${sd} mm) must be strictly positive (σ > 0).`;
+                if (currentView === 'normal') drawNormalChart();
+                return;
+            }
+
+            if (lsl >= usl) {
+                normalState.isValid = false;
+                errorBox.classList.remove('hidden');
+                errorMsg.textContent = `Lower specification limit (LSL = ${lsl.toFixed(2)} mm) must be strictly less than upper specification limit (USL = ${usl.toFixed(2)} mm).`;
+                if (currentView === 'normal') drawNormalChart();
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+            normalState.mean = mean;
+            normalState.sd = sd;
+            normalState.lsl = lsl;
+            normalState.usl = usl;
+            normalState.x = x;
+            normalState.isValid = true;
+
+            const pdfX = normalPDF(x, mean, sd);
+            const zX = (x - mean) / sd;
+            const zLSL = (lsl - mean) / sd;
+            const zUSL = (usl - mean) / sd;
+
+            const probBelow = normalCDF(lsl, mean, sd);
+            const probAbove = 1.0 - normalCDF(usl, mean, sd);
+            const probAccept = Math.max(0, normalCDF(usl, mean, sd) - probBelow);
+            const probDefect = Math.min(1, Math.max(0, probBelow + probAbove));
+            const defectPct = probDefect * 100;
+            const defectsPer1000 = Math.round(probDefect * 1000);
+
+            document.getElementById('norm-res-x-lbl').textContent = x.toFixed(2);
+            document.getElementById('norm-res-pdf').innerHTML = `${pdfX.toFixed(4)} mm<sup>&minus;1</sup>`;
+            document.getElementById('norm-res-zx').innerHTML = `z<sub>x</sub> = ${zX >= 0 ? '+' : ''}${zX.toFixed(2)}`;
+
+            document.getElementById('norm-res-accept').textContent = `${probAccept.toFixed(4)} (${(probAccept * 100).toFixed(2)}%)`;
+            document.getElementById('norm-res-zrange').innerHTML = `z &isin; [${zLSL >= 0 ? '+' : ''}${zLSL.toFixed(2)}, ${zUSL >= 0 ? '+' : ''}${zUSL.toFixed(2)}]`;
+
+            document.getElementById('norm-res-defect-pct').textContent = `${defectPct.toFixed(2)}%`;
+            document.getElementById('norm-res-defect-ppm').innerHTML = `&approx; ${defectsPer1000} defective per 1,000 shafts`;
+
+            document.getElementById('norm-res-below').textContent = `${probBelow.toFixed(4)} (${(probBelow * 100).toFixed(2)}%)`;
+            document.getElementById('norm-res-zlow').innerHTML = `Undersized scrap (z<sub>LSL</sub> = ${zLSL >= 0 ? '+' : ''}${zLSL.toFixed(2)})`;
+
+            document.getElementById('norm-res-above').textContent = `${probAbove.toFixed(4)} (${(probAbove * 100).toFixed(2)}%)`;
+            document.getElementById('norm-res-zhigh').innerHTML = `Oversized rework/scrap (z<sub>USL</sub> = ${zUSL >= 0 ? '+' : ''}${zUSL.toFixed(2)})`;
+
+            const interpEl = document.getElementById('norm-interpretation-text');
+            if (interpEl) {
+                interpEl.innerHTML =
+                    `With a mean shaft diameter of <strong>${mean.toFixed(2)} mm</strong> and standard deviation of <strong>${sd.toFixed(3)} mm</strong>, the specification interval <strong>[${lsl.toFixed(2)} mm, ${usl.toFixed(2)} mm]</strong> corresponds to standardized Z-scores from <strong>${zLSL.toFixed(2)}</strong> to <strong>${zUSL.toFixed(2)}</strong>. Approximately <strong>${(probAccept * 100).toFixed(2)}%</strong> of produced shafts meet tolerance requirements, while <strong>${defectPct.toFixed(2)}%</strong> (about <strong>${defectsPer1000} per 1,000 shafts</strong>) are out-of-spec—comprising <strong>${(probBelow * 100).toFixed(2)}%</strong> undersized scrap and <strong>${(probAbove * 100).toFixed(2)}%</strong> oversized defects.`;
+            }
+
+            if (currentView === 'normal') {
+                drawNormalChart();
+            }
+        }
+
+        /**
+         * Synchronizes slider input values with their display labels (used by Module 3)
+         */
+        function syncParamLabel(inputId, labelId, suffix = '', prefix = '') {
+            const input = document.getElementById(inputId);
+            const label = document.getElementById(labelId);
+            if (input && label) {
+                label.textContent = prefix + input.value + suffix;
+            }
+        }
+
+        /**
+         * Exponential Probability Density Function f(t; lambda) = lambda * exp(-lambda * t) for t >= 0
+         */
+        function expPDF(t, lambda) {
+            if (t < 0 || lambda <= 0) return 0;
+            return lambda * Math.exp(-lambda * t);
+        }
+
+        /**
+         * Synchronizes numeric inputs and range sliders for Module 2 and updates calculations immediately
+         */
+        function handleExpInput(param, source) {
+            const numEl = document.getElementById(`exp-${param}-num`);
+            const rangeEl = document.getElementById(`exp-${param}-range`);
+            if (!numEl || !rangeEl) return;
+
+            let val = parseFloat(source === 'range' ? rangeEl.value : numEl.value);
+
+            if (source === 'range') {
+                numEl.value = val;
+            } else if (!isNaN(val)) {
+                const minR = parseFloat(rangeEl.min);
+                const maxR = parseFloat(rangeEl.max);
+                rangeEl.value = Math.min(Math.max(val, minR), maxR);
+            }
+
+            updateExpModule();
+        }
+
+        /**
+         * Toggles primary shaded area emphasis on the Exponential PDF chart ('cdf' vs 'tail')
+         */
+        function setExpShadeMode(mode) {
+            expState.shadeMode = mode;
+            const cdfBtn = document.getElementById('exp-shade-cdf-btn');
+            const tailBtn = document.getElementById('exp-shade-tail-btn');
+            if (cdfBtn && tailBtn) {
+                if (mode === 'cdf') {
+                    cdfBtn.className = 'px-2.5 py-1 rounded-lg bg-white text-teal-700 font-semibold shadow-sm transition-colors';
+                    tailBtn.className = 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-medium transition-colors';
+                } else {
+                    tailBtn.className = 'px-2.5 py-1 rounded-lg bg-white text-amber-700 font-semibold shadow-sm transition-colors';
+                    cdfBtn.className = 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-medium transition-colors';
+                }
+            }
+            if (currentView === 'exponential') {
+                drawExponentialChart();
+            }
+        }
+
+        /**
+         * Applies preset values to Module 2
+         */
+        function applyExpPreset(lambdaMin, tSec, t1Sec, t2Sec) {
+            document.getElementById('exp-lambda-num').value = lambdaMin;
+            document.getElementById('exp-lambda-range').value = lambdaMin;
+
+            document.getElementById('exp-t-num').value = tSec;
+            document.getElementById('exp-t-range').value = tSec;
+
+            document.getElementById('exp-t1-num').value = t1Sec;
+            document.getElementById('exp-t1-range').value = t1Sec;
+
+            document.getElementById('exp-t2-num').value = t2Sec;
+            document.getElementById('exp-t2-range').value = t2Sec;
+
+            updateExpModule();
+        }
+
+        /**
+         * Resets Module 2 to default illustrative example (lambda = 12 req/min, t = 5s, t1 = 3s, t2 = 8s)
+         */
+        function resetExpDefaults() {
+            applyExpPreset(12, 5, 3, 8);
+        }
+
+        /**
+         * Validates inputs, converts units, computes all 5 Exponential metrics, updates DOM & interpretation, and renders chart
+         */
+        function updateExpModule() {
+            const lambdaMin = parseFloat(document.getElementById('exp-lambda-num').value);
+            const tSec = parseFloat(document.getElementById('exp-t-num').value);
+            const t1Sec = parseFloat(document.getElementById('exp-t1-num').value);
+            const t2Sec = parseFloat(document.getElementById('exp-t2-num').value);
+
+            const errorBox = document.getElementById('exp-validation-error');
+            const errorMsg = document.getElementById('exp-validation-msg');
+
+            // Input Validation
+            if (isNaN(lambdaMin) || isNaN(tSec) || isNaN(t1Sec) || isNaN(t2Sec)) {
+                expState.isValid = false;
+                errorBox.classList.remove('hidden');
+                errorMsg.textContent = 'All input fields must contain valid numeric values.';
+                if (currentView === 'exponential') drawExponentialChart();
+                return;
+            }
+
+            if (lambdaMin <= 0) {
+                expState.isValid = false;
+                errorBox.classList.remove('hidden');
+                errorMsg.textContent = `Arrival rate (λ = ${lambdaMin} req/min) must be strictly positive (λ > 0).`;
+                if (currentView === 'exponential') drawExponentialChart();
+                return;
+            }
+
+            if (tSec < 0 || t1Sec < 0 || t2Sec < 0) {
+                expState.isValid = false;
+                errorBox.classList.remove('hidden');
+                errorMsg.textContent = 'Time thresholds (t, t₁, and t₂) cannot be negative (must be ≥ 0 seconds).';
+                if (currentView === 'exponential') drawExponentialChart();
+                return;
+            }
+
+            if (t2Sec < t1Sec) {
+                expState.isValid = false;
+                errorBox.classList.remove('hidden');
+                errorMsg.textContent = `Total wait time t₂ (${t2Sec} s) must be greater than or equal to already waited time t₁ (${t1Sec} s).`;
+                if (currentView === 'exponential') drawExponentialChart();
+                return;
+            }
+
+            // Valid inputs -> Convert minutes and seconds consistently
+            errorBox.classList.add('hidden');
+            const lambdaSec = lambdaMin / 60.0; // requests per second
+            const tMin = tSec / 60.0;           // minutes
+
+            expState.lambdaPerMin = lambdaMin;
+            expState.lambdaPerSec = lambdaSec;
+            expState.tSec = tSec;
+            expState.t1Sec = t1Sec;
+            expState.t2Sec = t2Sec;
+            expState.isValid = true;
+
+            // Update Automatic Unit Conversion Readout
+            document.getElementById('exp-conv-lambda').textContent = `${lambdaMin.toFixed(2)} req/min = ${lambdaSec.toFixed(4)} req/sec`;
+            document.getElementById('exp-conv-t').textContent = `${tSec.toFixed(1)} sec = ${tMin.toFixed(4)} min`;
+
+            // 1. Mean Inter-arrival Time = 1 / lambda
+            const meanSec = 1.0 / lambdaSec; // equals 60 / lambdaMin
+            const meanMin = 1.0 / lambdaMin;
+
+            // 2. Variance of Inter-arrival Time = 1 / lambda^2 (consistent units)
+            const varSec2 = 1.0 / (lambdaSec * lambdaSec);
+            const varMin2 = 1.0 / (lambdaMin * lambdaMin);
+
+            // 3. P(T <= t) = 1 - exp(-lambda * t)
+            const probCDF = 1.0 - Math.exp(-lambdaSec * tSec);
+
+            // 4. P(T > t) = exp(-lambda * t)
+            const probTail = Math.exp(-lambdaSec * tSec);
+
+            // 5. Conditional Memoryless Probability P(T > t2 | T > t1) = exp(-lambda * (t2 - t1))
+            const deltaT = t2Sec - t1Sec;
+            const probCond = Math.exp(-lambdaSec * deltaT);
+
+            // Update DOM Results with explicit units
+            document.getElementById('exp-res-mean-sec').textContent = `${meanSec.toFixed(4)} seconds`;
+            document.getElementById('exp-res-mean-min').textContent = `Equivalent to ${meanMin.toFixed(4)} minutes`;
+
+            document.getElementById('exp-res-var-sec').innerHTML = `${varSec2.toFixed(4)} seconds&sup2;`;
+            document.getElementById('exp-res-var-min').innerHTML = `${varMin2.toFixed(6)} minutes&sup2; (SD &sigma; = ${meanSec.toFixed(4)} sec)`;
+
+            document.getElementById('exp-lbl-t1').textContent = tSec.toFixed(1);
+            document.getElementById('exp-res-cdf').textContent = `${probCDF.toFixed(4)} (${(probCDF * 100).toFixed(2)}%)`;
+
+            document.getElementById('exp-lbl-t2').textContent = tSec.toFixed(1);
+            document.getElementById('exp-res-tail').textContent = `${probTail.toFixed(4)} (${(probTail * 100).toFixed(2)}%)`;
+
+            document.getElementById('exp-lbl-cond-t2').textContent = t2Sec.toFixed(1);
+            document.getElementById('exp-lbl-cond-t1').textContent = t1Sec.toFixed(1);
+            document.getElementById('exp-res-dt-badge').innerHTML = `&Delta;t = t<sub>2</sub> &minus; t<sub>1</sub> = ${deltaT.toFixed(1)} sec`;
+            document.getElementById('exp-res-cond').textContent = `${probCond.toFixed(4)} (${(probCond * 100).toFixed(2)}%)`;
+            document.getElementById('exp-res-uncond-dt').textContent = `Equals unconditional P(T > ${deltaT.toFixed(1)} s) = ${probCond.toFixed(4)} (${(probCond * 100).toFixed(2)}%)`;
+
+            // Update Plain-Language Interpretation
+            document.getElementById('exp-interpretation-text').innerHTML =
+                `At a steady arrival rate of <strong>${lambdaMin.toFixed(1)} requests per minute</strong> (<strong>${lambdaSec.toFixed(4)} requests/second</strong>), consecutive incoming requests are separated on average by <strong>${meanSec.toFixed(2)} seconds</strong> (<strong>${meanMin.toFixed(4)} minutes</strong>), with a variance of <strong>${varSec2.toFixed(2)} seconds&sup2;</strong>. There is a <strong>${(probCDF * 100).toFixed(2)}%</strong> probability that the next request arrives within <strong>${tSec.toFixed(1)} seconds</strong>, and a <strong>${(probTail * 100).toFixed(2)}%</strong> probability that the API gateway experiences an idle gap longer than <strong>${tSec.toFixed(1)} seconds</strong>.`;
+
+            document.getElementById('exp-memoryless-text').innerHTML =
+                `Suppose the server has already waited <strong>t<sub>1</sub> = ${t1Sec.toFixed(1)} seconds</strong> with no incoming request. The conditional probability of waiting past <strong>t<sub>2</sub> = ${t2Sec.toFixed(1)} seconds</strong> total (an extra <strong>${deltaT.toFixed(1)} seconds</strong>) is <strong>${(probCond * 100).toFixed(2)}%</strong>—identical to the unconditional probability <strong>P(T &gt; ${deltaT.toFixed(1)} s) = ${(probCond * 100).toFixed(2)}%</strong> of waiting ${deltaT.toFixed(1)} seconds from the start. Because constant-rate Poisson arrivals occur independently, the system "forgets" past elapsed waiting time.`;
+
+            if (currentView === 'exponential') {
+                drawExponentialChart();
+            }
+        }
+
+        /**
+         * Handles the "Calculate / Preview" button click for Module 3 (still in layout stage)
+         */
+        function triggerScaffoldPreview(moduleKey) {
+            const statusMap = {
+                'clt': 'clt-calc-status'
+            };
+            const statusEl = document.getElementById(statusMap[moduleKey]);
+            if (statusEl) {
+                statusEl.innerHTML = '<span class="text-indigo-600 font-semibold">UI Scaffold Verified:</span> Ready to bind numerical PDF/CDF formulas in the next step.';
+            }
+            renderActiveCanvas();
+        }
+
+        /**
+         * Prepares a responsive HiDPI canvas and returns its 2D context and CSS dimensions
+         */
+        function prepareCanvas(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return null;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return null;
+
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            return { ctx, width: rect.width, height: rect.height };
+        }
+
+        /**
+         * Draws subtle grid lines and primary X/Y axes on a chart canvas
+         */
+        function drawAxesAndGrid(ctx, width, height, pad) {
+            const plotW = width - pad.left - pad.right;
+            const plotH = height - pad.top - pad.bottom;
+            const baselineY = height - pad.bottom;
+
+            // Subtle horizontal grid lines
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            const gridRows = 4;
+            for (let i = 1; i <= gridRows; i++) {
+                const y = pad.top + (plotH * i) / gridRows;
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(width - pad.right, y);
+                ctx.stroke();
+            }
+
+            // Main Y and X axes
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(pad.left, pad.top);
+            ctx.lineTo(pad.left, baselineY);
+            ctx.lineTo(width - pad.right, baselineY);
+            ctx.stroke();
+
+            return { plotW, plotH };
+        }
+
+        /**
+         * Dynamic Visualization for Module 1: Normal Distribution Bell Curve
+         */
+        function drawNormalChart() {
+            const setup = prepareCanvas('canvas-normal');
+            if (!setup) return;
+            const { ctx, width, height } = setup;
+            const pad = { top: 32, right: 28, bottom: 42, left: 52 };
+            const { plotW, plotH } = drawAxesAndGrid(ctx, width, height, pad);
+
+            if (!normalState.isValid) {
+                ctx.fillStyle = '#be123c';
+                ctx.font = '600 13px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Chart paused: Please fix invalid parameter values above.', width / 2, height / 2);
+                return;
+            }
+
+            const { mean, sd, lsl, usl, x } = normalState;
+            const baselineY = height - pad.bottom;
+
+            const minX = Math.min(mean - 4 * sd, lsl - 0.5 * sd, x - 0.5 * sd);
+            const maxX = Math.max(mean + 4 * sd, usl + 0.5 * sd, x + 0.5 * sd);
+            const peakY = normalPDF(mean, mean, sd);
+            const maxY = peakY * 1.15;
+
+            const toCanvasX = (val) => pad.left + ((val - minX) / (maxX - minX)) * plotW;
+            const toCanvasY = (pdfVal) => baselineY - (pdfVal / maxY) * plotH;
+
+            function fillNormalRegion(startVal, endVal, fillStyle) {
+                const cStart = Math.max(minX, startVal);
+                const cEnd = Math.min(maxX, endVal);
+                if (cEnd <= cStart) return;
+
+                const steps = 140;
+                const dx = (cEnd - cStart) / steps;
+                ctx.fillStyle = fillStyle;
+                ctx.beginPath();
+                ctx.moveTo(toCanvasX(cStart), baselineY);
+                for (let i = 0; i <= steps; i++) {
+                    const currX = cStart + i * dx;
+                    ctx.lineTo(toCanvasX(currX), toCanvasY(normalPDF(currX, mean, sd)));
+                }
+                ctx.lineTo(toCanvasX(cEnd), baselineY);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // Shade Below LSL (Rose), Acceptable [LSL, USL] (Emerald), Above USL (Amber)
+            fillNormalRegion(minX, lsl, 'rgba(244, 63, 94, 0.30)');
+            fillNormalRegion(lsl, usl, 'rgba(16, 185, 129, 0.28)');
+            fillNormalRegion(usl, maxX, 'rgba(245, 158, 11, 0.30)');
+
+            // Draw Smooth Normal PDF Curve
+            ctx.strokeStyle = '#312e81';
+            ctx.lineWidth = 2.75;
+            ctx.beginPath();
+            const steps = 260;
+            for (let i = 0; i <= steps; i++) {
+                const currX = minX + (i / steps) * (maxX - minX);
+                const cx = toCanvasX(currX);
+                const cy = toCanvasY(normalPDF(currX, mean, sd));
+                if (i === 0) ctx.moveTo(cx, cy);
+                else ctx.lineTo(cx, cy);
+            }
+            ctx.stroke();
+
+            // Draw LSL, USL, and Mean reference lines
+            const markers = [
+                { val: lsl, label: `LSL ${lsl.toFixed(2)}`, color: '#be123c', dash: [] },
+                { val: usl, label: `USL ${usl.toFixed(2)}`, color: '#b45309', dash: [] },
+                { val: mean, label: `μ ${mean.toFixed(2)}`, color: '#4f46e5', dash: [4, 4] }
+            ];
+
+            markers.forEach((m) => {
+                if (m.val >= minX && m.val <= maxX) {
+                    const mx = toCanvasX(m.val);
+                    ctx.save();
+                    ctx.setLineDash(m.dash);
+                    ctx.strokeStyle = m.color;
+                    ctx.lineWidth = 1.75;
+                    ctx.beginPath();
+                    ctx.moveTo(mx, pad.top + 14);
+                    ctx.lineTo(mx, baselineY);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    ctx.fillStyle = m.color;
+                    ctx.font = '700 10px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(m.label, mx, pad.top + 10);
+                }
+            });
+
+            // Highlight Selected Diameter x on Curve
+            if (x >= minX && x <= maxX) {
+                const selX = toCanvasX(x);
+                const selY = toCanvasY(normalPDF(x, mean, sd));
+
+                ctx.save();
+                ctx.setLineDash([2, 2]);
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 1.25;
+                ctx.beginPath();
+                ctx.moveTo(selX, selY);
+                ctx.lineTo(selX, baselineY);
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(selX, selY, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // Axis Ticks
+            ctx.fillStyle = '#64748b';
+            ctx.font = '500 10px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`${minX.toFixed(2)}`, pad.left, baselineY + 15);
+            ctx.fillText(`${maxX.toFixed(2)}`, width - pad.right, baselineY + 15);
+
+            ctx.textAlign = 'right';
+            ctx.fillText(peakY.toFixed(1), pad.left - 6, toCanvasY(peakY) + 3);
+            ctx.fillText('0', pad.left - 6, baselineY + 3);
+        }
+
+        /**
+         * Dynamic Visualization for Module 2: Exponential Probability Density Curve
+         * Plots f(t) = lambda_sec * exp(-lambda_sec * t), shades P(T <= t) and P(T > t),
+         * and marks threshold t and mean inter-arrival time 1/lambda.
+         */
+        function drawExponentialChart() {
+            const setup = prepareCanvas('canvas-exponential');
+            if (!setup) return;
+            const { ctx, width, height } = setup;
+            const pad = { top: 32, right: 28, bottom: 42, left: 52 };
+            const { plotW, plotH } = drawAxesAndGrid(ctx, width, height, pad);
+
+            if (!expState.isValid) {
+                ctx.fillStyle = '#be123c';
+                ctx.font = '600 13px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Chart paused: Please fix invalid parameter values above.', width / 2, height / 2);
+                return;
+            }
+
+            const { lambdaPerSec, tSec, shadeMode } = expState;
+            const baselineY = height - pad.bottom;
+            const meanSec = 1.0 / lambdaPerSec;
+
+            // Dynamic x-axis bound in seconds: cover at least 4.5 * mean, tSec * 1.35, and 10 seconds
+            const maxX = Math.max(meanSec * 4.5, tSec * 1.35, 10);
+            const maxY = lambdaPerSec * 1.15;
+
+            const toCanvasX = (val) => pad.left + (val / maxX) * plotW;
+            const toCanvasY = (pdfVal) => baselineY - (pdfVal / maxY) * plotH;
+
+            // Helper to fill area under exponential curve between startT and endT
+            function fillExpRegion(startT, endT, fillStyle) {
+                const cStart = Math.max(0, startT);
+                const cEnd = Math.min(maxX, endT);
+                if (cEnd <= cStart) return;
+
+                const steps = 160;
+                const dt = (cEnd - cStart) / steps;
+
+                ctx.fillStyle = fillStyle;
+                ctx.beginPath();
+                ctx.moveTo(toCanvasX(cStart), baselineY);
+                for (let i = 0; i <= steps; i++) {
+                    const currT = cStart + i * dt;
+                    ctx.lineTo(toCanvasX(currT), toCanvasY(expPDF(currT, lambdaPerSec)));
+                }
+                ctx.lineTo(toCanvasX(cEnd), baselineY);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // Shade P(T <= t) in Teal and P(T > t) in Amber (with stronger opacity on selected mode)
+            const cdfAlpha = shadeMode === 'cdf' ? 0.34 : 0.14;
+            const tailAlpha = shadeMode === 'tail' ? 0.34 : 0.14;
+
+            fillExpRegion(0, tSec, `rgba(13, 148, 136, ${cdfAlpha})`);
+            fillExpRegion(tSec, maxX, `rgba(217, 119, 6, ${tailAlpha})`);
+
+            // Draw Smooth Exponential PDF Curve
+            ctx.strokeStyle = '#0f766e';
+            ctx.lineWidth = 2.75;
+            ctx.beginPath();
+            const steps = 240;
+            for (let i = 0; i <= steps; i++) {
+                const currT = (i / steps) * maxX;
+                const cx = toCanvasX(currT);
+                const cy = toCanvasY(expPDF(currT, lambdaPerSec));
+                if (i === 0) ctx.moveTo(cx, cy);
+                else ctx.lineTo(cx, cy);
+            }
+            ctx.stroke();
+
+            // Draw Mean E[T] = 1/lambda dashed indigo reference line
+            if (meanSec <= maxX) {
+                const meanX = toCanvasX(meanSec);
+                ctx.save();
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = '#4f46e5';
+                ctx.lineWidth = 1.75;
+                ctx.beginPath();
+                ctx.moveTo(meanX, pad.top + 12);
+                ctx.lineTo(meanX, baselineY);
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.fillStyle = '#4f46e5';
+                ctx.font = '700 10.5px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`Mean = ${meanSec.toFixed(1)}s`, meanX, pad.top + 8);
+            }
+
+            // Draw Threshold t solid vertical marker
+            if (tSec <= maxX) {
+                const threshX = toCanvasX(tSec);
+                const pdfAtT = expPDF(tSec, lambdaPerSec);
+                const threshY = toCanvasY(pdfAtT);
+
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(threshX, pad.top + 20);
+                ctx.lineTo(threshX, baselineY);
+                ctx.stroke();
+
+                // Highlight point on curve at t
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#0f766e';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(threshX, threshY, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Label for threshold t
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 11px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`t = ${tSec.toFixed(1)}s`, threshX, baselineY + 15);
+            }
+
+            // X-axis endpoints & Y-axis density ticks
+            ctx.fillStyle = '#64748b';
+            ctx.font = '500 10px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('0s', pad.left, baselineY + 15);
+            ctx.fillText(`${maxX.toFixed(0)}s`, width - pad.right, baselineY + 15);
+
+            ctx.textAlign = 'right';
+            ctx.fillText(lambdaPerSec.toFixed(2), pad.left - 6, toCanvasY(lambdaPerSec) + 3);
+            ctx.fillText('0', pad.left - 6, baselineY + 3);
+        }
+
+        /**
+         * Schematic Visualization for Module 3: Central Limit Theorem
+         */
+        function drawCltSchematic() {
+            const setup = prepareCanvas('canvas-clt');
+            if (!setup) return;
+            const { ctx, width, height } = setup;
+            const pad = { top: 28, right: 24, bottom: 38, left: 48 };
+            const { plotW, plotH } = drawAxesAndGrid(ctx, width, height, pad);
+            const baselineY = height - pad.bottom;
+
+            // Schematic bell-shaped sampling distribution curve
+            const mu = 0.5;
+            const sigma = 0.14;
+            ctx.fillStyle = 'rgba(217, 119, 6, 0.22)';
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(pad.left, baselineY);
+            const steps = 160;
+            for (let i = 0; i <= steps; i++) {
+                const u = i / steps;
+                const yVal = Math.exp(-0.5 * Math.pow((u - mu) / sigma, 2));
+                const cx = pad.left + u * plotW;
+                const cy = baselineY - yVal * (plotH * 0.82);
+                ctx.lineTo(cx, cy);
+            }
+            ctx.lineTo(width - pad.right, baselineY);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#92400e';
+            ctx.font = '600 12px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Schematic Sampling Distribution of Sample Mean X̄ (Module 3 Layout)', width / 2, pad.top + 12);
+        }
+
+        /**
+         * Dispatches drawing to whichever module canvas is currently visible
+         */
+        function renderActiveCanvas() {
+            if (currentView === 'normal') drawNormalChart();
+            else if (currentView === 'exponential') drawExponentialChart();
+            else if (currentView === 'clt') drawCltSchematic();
+        }
+
+        // Redraw active canvas smoothly on window resize
+        window.addEventListener('resize', () => {
+            renderActiveCanvas();
+        });
+
+        // Initialize on window load
+        window.onload = function () {
+            updateNormalModule();
+            updateExpModule();
+            switchView('home');
+        };
+    </script>
+</body>
+</html>
